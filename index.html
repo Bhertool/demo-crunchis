@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CRUNCHIS | Pedidos por WhatsApp — Buga & Tuluá</title>
+  <meta name="description" content="Dados de pechuga súper crujientes, jugosos y con mucha salsa. Haz tu pedido directo por WhatsApp en Buga o Tuluá." />
+  <meta name="theme-color" content="#0B0505" />
+
+  <!-- Google Fonts: Anton (Impacto), Permanent Marker (Callejero), Montserrat (Limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0505',
+            charcoal: '#140808',
+            crimson: '#E51A1A',
+            fire: '#DC2626',
+            ember: '#F59E0B',
+            gold: '#FFB703',
+            cream: '#FDE68A',
+            whatsapp: '#25D366',
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            marker: ['"Permanent Marker"', 'cursive'],
+            sans: ['Montserrat', 'sans-serif'],
+          },
+          boxShadow: {
+            'fire': '0 0 25px rgba(229, 26, 26, 0.35)',
+            'fire-lg': '0 0 40px rgba(220, 38, 38, 0.45)',
+            'gold': '0 0 20px rgba(245, 158, 11, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Fondo base con resplandores radiales rojo fuego */
+    body {
+      background-color: #0B0505;
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(153, 27, 27, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(220, 38, 38, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(153, 27, 27, 0.20) 0%, transparent 50%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Títulos con estilo street-food */
+    .text-fire-shadow {
+      text-shadow: 0 4px 18px rgba(229, 26, 26, 0.55);
+    }
+
+    /* Efecto de tarjeta premium con borde brillante */
+    .crunchis-card {
+      background: linear-gradient(180deg, rgba(30, 11, 11, 0.92) 0%, rgba(16, 6, 6, 0.96) 100%);
+      border: 1px solid rgba(229, 26, 26, 0.25);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .crunchis-card:hover {
+      border-color: rgba(245, 158, 11, 0.65);
+      box-shadow: 0 10px 30px -5px rgba(229, 26, 26, 0.35);
+    }
+
+    /* Cinta estilo brocha roja */
+    .brush-badge {
+      background: linear-gradient(90deg, #B91C1C 0%, #E51A1A 50%, #B91C1C 100%);
+      clip-path: polygon(3% 0%, 100% 0%, 97% 100%, 0% 100%);
+    }
+
+    /* Recipientes de salsa realistas en CSS */
+    .sauce-cup {
+      position: relative;
+      border-radius: 9999px;
+      box-shadow:
+        inset 0 4px 8px rgba(0, 0, 0, 0.45),
+        inset 0 -3px 6px rgba(255, 255, 255, 0.2),
+        0 4px 12px rgba(0, 0, 0, 0.7);
+      border: 2.5px solid rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+    .sauce-cup::after {
+      content: '';
+      position: absolute;
+      top: 12%;
+      left: 18%;
+      width: 34%;
+      height: 18%;
+      background: rgba(255, 255, 255, 0.38);
+      border-radius: 9999px;
+      transform: rotate(-25deg);
+      filter: blur(1px);
+    }
+
+    /* Texturas específicas para cada salsa */
+    .sauce-bbq { background: radial-gradient(circle at 35% 35%, #5C1A0C, #2A0803 75%); }
+    .sauce-bbq-maracuya {
+      background:
+        radial-gradient(circle at 30% 40%, #1c1917 1.5px, transparent 2px),
+        radial-gradient(circle at 65% 60%, #1c1917 1.5px, transparent 2px),
+        radial-gradient(circle at 50% 28%, #1c1917 1.2px, transparent 2px),
+        radial-gradient(circle at 35% 35%, #F59E0B, #B45309 80%);
+    }
+    .sauce-miel-mostaza {
+      background:
+        radial-gradient(circle at 30% 65%, #15803D 2px, transparent 3px),
+        radial-gradient(circle at 68% 35%, #166534 2px, transparent 3px),
+        radial-gradient(circle at 48% 50%, #15803D 1.5px, transparent 2.5px),
+        radial-gradient(circle at 35% 35%, #FDE047, #CA8A04 80%);
+    }
+    .sauce-miel-picante {
+      background:
+        radial-gradient(circle at 60% 40%, #7F1D1D 1.5px, transparent 2.5px),
+        radial-gradient(circle at 35% 60%, #991B1B 1.5px, transparent 2.5px),
+        radial-gradient(circle at 35% 35%, #FB923C, #C2410C 80%);
+    }
+    .sauce-sweet-bufalo { background: radial-gradient(circle at 35% 35%, #F97316, #DC2626 75%); }
+    .sauce-parmesano {
+      background:
+        radial-gradient(circle at 35% 55%, #57534E 1.2px, transparent 2px),
+        radial-gradient(circle at 65% 40%, #44403C 1.2px, transparent 2px),
+        radial-gradient(circle at 50% 70%, #15803D 1.2px, transparent 2px),
+        radial-gradient(circle at 35% 35%, #FEF9C3, #D6D3D1 85%);
+    }
+    .sauce-hawaiana { background: radial-gradient(circle at 35% 35%, #FBBF24, #D97706 80%); }
+    .sauce-tropical {
+      background:
+        radial-gradient(circle at 40% 40%, #15803D 2px, transparent 3px),
+        radial-gradient(circle at 65% 62%, #166534 1.8px, transparent 2.8px),
+        radial-gradient(circle at 35% 35%, #D9F99D, #84CC16 80%);
+    }
+    .sauce-pimienta {
+      background:
+        radial-gradient(circle at 28% 45%, #1C1917 1.4px, transparent 2px),
+        radial-gradient(circle at 55% 30%, #1C1917 1.4px, transparent 2px),
+        radial-gradient(circle at 68% 65%, #1C1917 1.4px, transparent 2px),
+        radial-gradient(circle at 42% 72%, #1C1917 1.2px, transparent 2px),
+        radial-gradient(circle at 35% 35%, #E7E5E4, #A8A29E 85%);
+    }
+    .sauce-maple-parmesano {
+      background:
+        radial-gradient(circle at 35% 60%, #78350F 1.3px, transparent 2px),
+        radial-gradient(circle at 65% 35%, #92400E 1.3px, transparent 2px),
+        radial-gradient(circle at 35% 35%, #FDE68A, #D97706 85%);
+    }
+    .sauce-sweet-chili {
+      background:
+        radial-gradient(circle at 35% 45%, #FEF08A 1.5px, transparent 2.2px),
+        radial-gradient(circle at 62% 60%, #7F1D1D 1.8px, transparent 2.5px),
+        radial-gradient(circle at 50% 30%, #FEF08A 1.2px, transparent 2px),
+        radial-gradient(circle at 35% 35%, #EF4444, #991B1B 80%);
+    }
+
+    /* Animación sutil de brasas flotantes */
+    @keyframes floatEmber {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.7; }
+      50% { transform: translateY(-10px) scale(1.15); opacity: 1; }
+    }
+    .ember-dot {
+      animation: floatEmber 3.5s ease-in-out infinite;
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0505; }
+    ::-webkit-scrollbar-thumb { background: #7F1D1D; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #DC2626; }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white pb-24">
+
+  <!-- ==================== STICKY HEADER & SELECTOR MULTI-SEDE ==================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-red-900/40">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+      
+      <!-- Logo CRUNCHIS + Sede Activa -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <!-- SVG Logo inspirado en Crunchis (Llama + Silueta de gallo/pollo) -->
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson to-red-900 flex items-center justify-center shadow-fire border border-red-500/40 group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 4C32 4 45 14 45 28C45 31 44 34 42.5 36.5C45 34.5 47 31 47.5 27C52 31.5 54 37.5 54 43C54 53 44.5 60 32 60C19.5 60 10 53 10 43C10 34 15.5 26.5 21 22C20 26 21 29.5 23 31.5C21.5 23 25.5 11.5 32 4Z" fill="#FFFFFF"/>
+            <!-- Silueta interior estilizada de pollo/cresta en rojo fuego -->
+            <path d="M35.5 27C37 25 39.5 25 40.5 27C42.5 27.5 43.5 29 43 30.5L46 31.5L43 33C42.5 38 39 45 31.5 46C24.5 47 20 42 20 37.5C20 35 21.5 33 23.5 32.5C23 36 25.5 38.5 29 38.5C32.5 38.5 34.5 35.5 34.5 32C34.5 30 34.8 28 35.5 27Z" fill="#DC2626"/>
+            <circle cx="38.5" cy="30" r="1.3" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="leading-none">
+          <div class="font-display text-2xl tracking-wider text-white">CRUNCHIS</div>
+          <div id="header-sede-subtitle" class="text-[11px] font-bold tracking-[0.22em] text-ember uppercase flex items-center gap-1.5">
+            <span>— BUGA —</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Selector Interactivo Multi-Sede -->
+      <div class="flex items-center gap-1.5 bg-charcoal p-1 rounded-full border border-red-900/50 w-full sm:w-auto justify-center" role="group" aria-label="Selector de sede">
+        <button type="button" onclick="cambiarSede('buga')" id="btn-sede-buga"
+          class="flex-1 sm:flex-initial px-4 py-1.5 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-green-400"></span>
+          <span>Buga</span>
+        </button>
+        <button type="button" onclick="cambiarSede('tulua')" id="btn-sede-tulua"
+          class="flex-1 sm:flex-initial px-4 py-1.5 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+          <span>Tuluá</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded bg-ember/20 text-cream border border-ember/40 uppercase tracking-tight">Ejemplo</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra informativa de la sede activa -->
+    <div class="bg-gradient-to-r from-red-950/90 via-crimson/20 to-red-950/90 border-t border-red-900/30 py-1 px-4">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-1 text-[11px] text-cream/90">
+        <span id="bar-sede-ubicacion" class="flex items-center gap-1 font-medium">
+          📍 Cocina Oculta · Guadalajara de Buga
+        </span>
+        <div class="flex items-center gap-3">
+          <span id="bar-sede-horario">🕒 Mar - Dom: 4:00 PM - 10:30 PM</span>
+          <span class="hidden sm:inline text-red-500">•</span>
+          <span id="bar-sede-telefono" class="font-bold text-white">📱 317 193 9980</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <section id="top" class="relative overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-16 px-4">
+    <!-- Brasas decorativas -->
+    <div class="pointer-events-none absolute top-12 left-10 w-2 h-2 rounded-full bg-ember ember-dot"></div>
+    <div class="pointer-events-none absolute top-28 right-12 w-2.5 h-2.5 rounded-full bg-crimson ember-dot" style="animation-delay: 1s;"></div>
+    <div class="pointer-events-none absolute bottom-10 left-1/4 w-1.5 h-1.5 rounded-full bg-gold ember-dot" style="animation-delay: 2s;"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <!-- Badge Cocina Oculta -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-950/80 border border-crimson/50 text-xs font-bold tracking-widest uppercase text-cream mb-5 shadow-fire">
+        <span class="text-crimson">🔥</span>
+        <span>COCINA OCULTA</span>
+        <span class="text-ember">•</span>
+        <span id="hero-sede-pill" class="text-white">BUGA</span>
+      </div>
+
+      <!-- Título Principal -->
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl tracking-wide uppercase leading-[1.03] text-white text-fire-shadow mb-4">
+        DADOS DE PECHUGA <br class="hidden sm:block" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-ember via-gold to-cream">SÚPER CRUJIENTES</span>,
+        JUGOSOS Y CON <span class="text-crimson">MUCHA SALSA</span>
+      </h1>
+
+      <!-- Subtítulo manuscrito -->
+      <p class="font-marker text-lg sm:text-2xl text-cream/95 mb-7 tracking-wide">
+        “CRUNCHIS... el pollo que te hace volver” 👑
+      </p>
+
+      <!-- Botones CTA -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="#tamanos"
+          class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-crimson via-fire to-red-700 hover:from-red-500 hover:to-crimson text-white font-display text-xl tracking-wider uppercase shadow-fire-lg transition-all hover:scale-[1.03] active:scale-95 flex items-center justify-center gap-2">
+          <span>🔥 ARMAR MI CRUNCHIS</span>
+        </a>
+        <a href="#salsas"
+          class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-charcoal/90 hover:bg-red-950/60 border border-red-800/60 text-cream font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+          <span>Ver las 11 Salsas</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN: NUESTROS TAMAÑOS ==================== -->
+  <section id="tamanos" class="max-w-5xl mx-auto px-4 py-8 sm:py-12">
+    <div class="text-center mb-10">
+      <span class="font-marker text-ember text-lg sm:text-xl tracking-wide block mb-1">Elige tu tamaño ideal</span>
+      <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-wider text-white text-fire-shadow">
+        NUESTROS TAMAÑOS
+      </h2>
+      <p class="text-sm text-gray-300 mt-2 max-w-md mx-auto">
+        Todos incluyen dados de pechuga 100% crujientes + papas a la francesa. ¡Personaliza tus salsas al tocar cada combo!
+      </p>
+    </div>
+
+    <!-- Grid de 3 tamaños (generado dinámicamente desde MENU_CONFIG) -->
+    <div id="sizes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ==================== SECCIÓN: ELIGE TUS SALSAS ==================== -->
+  <section id="salsas" class="max-w-5xl mx-auto px-4 py-10 sm:py-14">
+    <div class="text-center mb-10">
+      <span class="font-marker text-crimson text-xl sm:text-2xl block mb-1">¡El secreto está en el sabor!</span>
+      <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-wider text-white">
+        ELIGE TUS SALSAS
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Salsas Sencillas -->
+      <div class="crunchis-card rounded-3xl p-6">
+        <div class="flex items-center justify-between border-b border-red-900/40 pb-3 mb-5">
+          <div>
+            <h3 class="font-display text-2xl tracking-wider text-white uppercase">SALSAS SENCILLAS</h3>
+            <p class="text-xs text-gray-400">Incluidas en tu combo sin costo adicional</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-green-950/80 border border-green-500/40 text-green-300 text-xs font-bold uppercase">
+            Incluidas
+          </span>
+        </div>
+        <div id="showcase-sencillas" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Salsas Especiales -->
+      <div class="crunchis-card rounded-3xl p-6 border-ember/30">
+        <div class="flex items-center justify-between border-b border-red-900/40 pb-3 mb-5">
+          <div>
+            <h3 class="font-display text-2xl tracking-wider text-cream uppercase">SALSAS ESPECIALES</h3>
+            <p class="text-xs text-gray-400">Recetas gourmet para llevar tu Crunchis a otro nivel</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-ember/20 border border-ember/50 text-gold text-xs font-extrabold">
+            +$1.900 c/u
+          </span>
+        </div>
+        <div id="showcase-especiales" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+
+    <!-- Tarjeta CRUNCHIS DE TEMPORADA + Banner ¡ETIQUÉTANOS Y GANA! -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mt-6">
+      <!-- Crunchis de Temporada -->
+      <div class="md:col-span-5 crunchis-card rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between border-crimson/50">
+        <div class="absolute -right-6 -top-6 w-28 h-28 bg-crimson/20 rounded-full blur-2xl"></div>
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-ember text-xs font-bold uppercase tracking-widest mb-2">
+            <span>🔥 Edición Limitada</span>
+            <span>👑</span>
+          </div>
+          <h3 class="font-display text-3xl uppercase tracking-wide text-white leading-tight">
+            CRUNCHIS DE <span class="text-crimson">TEMPORADA</span>
+          </h3>
+          <p class="text-sm text-cream/90 mt-2 leading-relaxed">
+            Una salsa nueva. Una temporada. <strong>¡No te la pierdas!</strong> Pregunta por el sabor secreto disponible hoy.
+          </p>
+        </div>
+        <button type="button" onclick="agregarConsultaTemporada()"
+          class="mt-5 w-full py-3 px-4 rounded-xl bg-red-950/90 hover:bg-crimson border border-crimson/60 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <span>🔥 Consultar / Incluir en mi pedido</span>
+        </button>
+      </div>
+
+      <!-- Banner Promo Instagram -->
+      <div class="md:col-span-7 rounded-3xl p-6 relative overflow-hidden border-2 border-dashed border-ember/60 bg-gradient-to-br from-red-950/90 via-charcoal to-obsidian flex flex-col sm:flex-row items-center gap-5">
+        <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-tr from-yellow-500 via-pink-600 to-purple-600 flex items-center justify-center shadow-lg">
+          <svg class="w-9 h-9 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </div>
+        <div class="text-center sm:text-left flex-1">
+          <div class="font-marker text-2xl text-gold leading-none mb-1">¡ETIQUÉTANOS Y GANA!</div>
+          <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+            Sube una foto de tu pedido <strong class="text-white">CRUNCHIS</strong> a Instagram, etiquétanos en tu publicación y en tu próximo pedido...
+            <span class="inline-block bg-crimson text-white font-bold px-2 py-0.5 rounded mt-1">¡TE AGRANDAMOS LAS PAPITAS GRATIS! 🍟</span>
+          </p>
+          <button type="button" onclick="activarPromoInstagram()" id="btn-promo-ig"
+            class="mt-3 px-4 py-2 rounded-xl bg-ember/20 hover:bg-ember/30 border border-ember text-cream text-xs font-bold uppercase tracking-wider transition-all cursor-pointer">
+            ✨ Ya etiqueté: activar en mi pedido
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-red-900/40 bg-charcoal/80 mt-10 py-8 px-4">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <div class="font-display text-2xl tracking-wider text-white">CRUNCHIS <span id="footer-sede-name" class="text-crimson">— BUGA</span></div>
+        <p id="footer-sede-info" class="text-xs text-gray-400 mt-1">Cocina Oculta · Guadalajara de Buga · Pedidos al 317 193 9980</p>
+      </div>
+      <div class="text-xs text-gray-400">
+        <p>Demo interactiva de pedidos por WhatsApp · Multi-Sede</p>
+        <p class="text-[11px] text-gray-500 mt-0.5">Lista para publicar en GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BARRA FLOTANTE DEL CARRITO ==================== -->
+  <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 z-40 max-w-2xl mx-auto hidden">
+    <button type="button" onclick="abrirCarrito()"
+      class="w-full bg-gradient-to-r from-crimson via-fire to-red-700 hover:from-red-500 hover:to-crimson text-white rounded-2xl p-3.5 px-5 shadow-fire-lg border border-red-400/40 flex items-center justify-between transition-transform active:scale-[0.98] cursor-pointer">
+      <div class="flex items-center gap-3">
+        <span id="floating-cart-count" class="w-8 h-8 rounded-xl bg-obsidian/80 text-gold font-display text-lg flex items-center justify-center">0</span>
+        <div class="text-left leading-tight">
+          <div class="text-xs text-cream/90 font-semibold uppercase tracking-wider">Tu Pedido</div>
+          <div id="floating-cart-total" class="font-display text-xl tracking-wide">$0</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 font-bold text-sm uppercase tracking-wider bg-obsidian/30 px-4 py-2 rounded-xl">
+        <span>Ver Pedido</span>
+        <span>→</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- ==================== MODAL PERSONALIZADOR DE COMBO ==================== -->
+  <div id="customizer-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-charcoal border border-red-900/60 w-full max-w-xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+      <!-- Header Modal -->
+      <div class="p-5 border-b border-red-900/40 flex items-center justify-between bg-obsidian/60">
+        <div>
+          <span id="modal-size-badge" class="text-[11px] font-bold uppercase tracking-widest text-ember">PERSONALIZA TU COMBO</span>
+          <h3 id="modal-size-title" class="font-display text-3xl text-white uppercase tracking-wide leading-none mt-0.5">MEDIUM</h3>
+          <p id="modal-size-desc" class="text-xs text-gray-300 mt-1">220 g de Crunchis + papas + 2 salsas</p>
+        </div>
+        <button type="button" onclick="cerrarPersonalizador()" class="w-9 h-9 rounded-full bg-red-950/80 hover:bg-crimson text-white flex items-center justify-center font-bold transition-colors cursor-pointer" aria-label="Cerrar">✕</button>
+      </div>
+
+      <!-- Body Scrollable -->
+      <div class="p-5 overflow-y-auto space-y-6 flex-1">
+        <!-- Contador de salsas incluidas -->
+        <div class="bg-obsidian/80 border border-red-900/50 rounded-2xl p-3.5 flex items-center justify-between sticky top-0 z-10 backdrop-blur-md">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-white">Salsas incluidas en tu combo</div>
+            <div id="modal-sauce-hint" class="text-[11px] text-gray-400">Puedes repetir la misma salsa si deseas</div>
+          </div>
+          <div id="modal-sauce-counter" class="px-3 py-1 rounded-full bg-ember/20 border border-ember text-gold font-bold text-xs">
+            0 / 2 seleccionadas
+          </div>
+        </div>
+
+        <!-- Lista Salsas Sencillas -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-display text-xl tracking-wide text-white uppercase">Salsas Sencillas</h4>
+            <span class="text-xs text-green-400 font-bold">+$0 (Incluidas)</span>
+          </div>
+          <div id="modal-list-sencillas" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Lista Salsas Especiales -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-display text-xl tracking-wide text-cream uppercase">Salsas Especiales</h4>
+            <span class="text-xs text-gold font-bold">+$1.900 c/u</span>
+          </div>
+          <div id="modal-list-especiales" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Salsas Extras Opcionales -->
+        <div class="border-t border-red-900/40 pt-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="font-display text-lg tracking-wide text-white uppercase">¿Quieres salsas extras? <span class="text-xs font-sans font-normal text-gray-400">(Opcional)</span></h4>
+              <p class="text-[11px] text-gray-400">Adicionales a las que ya trae tu combo</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-obsidian/70 border border-red-900/40 rounded-xl p-3 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-white">Extra Salsa Sencilla</div>
+                <div class="text-[11px] text-ember font-semibold">+$2.500 (demo)</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="ajustarExtra('sencilla', -1)" class="w-7 h-7 rounded-lg bg-red-950 text-white font-bold hover:bg-crimson cursor-pointer">-</button>
+                <span id="extra-sencilla-qty" class="text-sm font-bold w-4 text-center">0</span>
+                <button type="button" onclick="ajustarExtra('sencilla', 1)" class="w-7 h-7 rounded-lg bg-red-950 text-white font-bold hover:bg-crimson cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="bg-obsidian/70 border border-red-900/40 rounded-xl p-3 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-white">Extra Salsa Especial</div>
+                <div class="text-[11px] text-ember font-semibold">+$3.500 (demo)</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="ajustarExtra('especial', -1)" class="w-7 h-7 rounded-lg bg-red-950 text-white font-bold hover:bg-crimson cursor-pointer">-</button>
+                <span id="extra-especial-qty" class="text-sm font-bold w-4 text-center">0</span>
+                <button type="button" onclick="ajustarExtra('especial', 1)" class="w-7 h-7 rounded-lg bg-red-950 text-white font-bold hover:bg-crimson cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notas del ítem -->
+        <div>
+          <label for="modal-item-notes" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1.5">
+            Notas para este combo (opcional)
+          </label>
+          <input id="modal-item-notes" type="text" placeholder="Ej: Salsas aparte, bien crocante, sin chimichurri..."
+            class="w-full bg-obsidian border border-red-900/50 focus:border-ember rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 outline-none" />
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="p-4 border-t border-red-900/40 bg-obsidian/90 flex items-center justify-between gap-4">
+        <div>
+          <div class="text-[11px] text-gray-400 uppercase font-semibold">Total del combo</div>
+          <div id="modal-live-price" class="font-display text-2xl text-gold tracking-wide">$25.900</div>
+        </div>
+        <button type="button" id="btn-add-to-cart" onclick="agregarComboAlCarrito()"
+          class="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-crimson to-red-700 hover:from-red-500 hover:to-crimson disabled:opacity-40 disabled:cursor-not-allowed text-white font-display text-xl tracking-wider uppercase shadow-fire transition-all cursor-pointer">
+          Agregar al Pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER DEL CARRITO & CHECKOUT WHATSAPP ==================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/80 backdrop-blur-sm">
+    <div class="bg-charcoal border-l border-red-900/60 w-full max-w-lg h-full flex flex-col overflow-hidden shadow-2xl">
+      <!-- Header Carrito -->
+      <div class="p-5 border-b border-red-900/40 bg-obsidian/80 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-2xl uppercase tracking-wider text-white">TU PEDIDO CRUNCHIS</h3>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-xs text-gray-400">Sede destino:</span>
+            <button type="button" onclick="alternarSedeRapido()" class="text-xs font-bold text-ember hover:text-gold underline cursor-pointer" id="cart-sede-switch">
+              Buga (Cambiar)
+            </button>
+          </div>
+        </div>
+        <button type="button" onclick="cerrarCarrito()" class="w-9 h-9 rounded-full bg-red-950/80 hover:bg-crimson text-white flex items-center justify-center font-bold cursor-pointer" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <!-- Contenido Scrollable -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-5">
+        <!-- Lista de ítems -->
+        <div id="cart-items-list" class="space-y-3"></div>
+
+        <!-- Formulario de Datos del Cliente -->
+        <div id="checkout-form-section" class="space-y-4 border-t border-red-900/40 pt-5">
+          <h4 class="font-display text-xl uppercase tracking-wide text-cream">Datos para tu pedido</h4>
+
+          <!-- Nombre -->
+          <div>
+            <label for="client-name" class="block text-xs font-bold text-gray-300 uppercase mb-1">Tu Nombre *</label>
+            <input id="client-name" type="text" oninput="actualizarVistaPreviaWhatsApp()" placeholder="Ej: Camilo Andrés"
+              class="w-full bg-obsidian border border-red-900/50 focus:border-ember rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 outline-none" />
+          </div>
+
+          <!-- Tipo de Entrega -->
+          <div>
+            <label class="block text-xs font-bold text-gray-300 uppercase mb-1.5">Tipo de Entrega</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btn-delivery-domicilio" onclick="setTipoEntrega('domicilio')"
+                class="py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer">
+                🛵 Domicilio (+$4.000)
+              </button>
+              <button type="button" id="btn-delivery-recoger" onclick="setTipoEntrega('recoger')"
+                class="py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer">
+                🏪 Recoger en Cocina
+              </button>
+            </div>
+          </div>
+
+          <!-- Dirección y Barrio (solo domicilio) -->
+          <div id="domicilio-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="client-address" class="block text-xs font-bold text-gray-300 uppercase mb-1">Dirección *</label>
+              <input id="client-address" type="text" oninput="actualizarVistaPreviaWhatsApp()" placeholder="Calle / Carrera #"
+                class="w-full bg-obsidian border border-red-900/50 focus:border-ember rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 outline-none" />
+            </div>
+            <div>
+              <label for="client-neighborhood" class="block text-xs font-bold text-gray-300 uppercase mb-1">Barrio</label>
+              <input id="client-neighborhood" type="text" oninput="actualizarVistaPreviaWhatsApp()" placeholder="Ej: La Merced"
+                class="w-full bg-obsidian border border-red-900/50 focus:border-ember rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 outline-none" />
+            </div>
+          </div>
+
+          <!-- Método de Pago -->
+          <div>
+            <label class="block text-xs font-bold text-gray-300 uppercase mb-1.5">Método de Pago</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="payment-methods">
+              <button type="button" onclick="setMetodoPago('Efectivo')" data-pay="Efectivo" class="pay-btn py-2 px-2 rounded-xl text-xs font-bold border cursor-pointer">💵 Efectivo</button>
+              <button type="button" onclick="setMetodoPago('Nequi')" data-pay="Nequi" class="pay-btn py-2 px-2 rounded-xl text-xs font-bold border cursor-pointer">💜 Nequi</button>
+              <button type="button" onclick="setMetodoPago('Daviplata')" data-pay="Daviplata" class="pay-btn py-2 px-2 rounded-xl text-xs font-bold border cursor-pointer">❤️ Daviplata</button>
+              <button type="button" onclick="setMetodoPago('Transferencia')" data-pay="Transferencia" class="pay-btn py-2 px-2 rounded-xl text-xs font-bold border cursor-pointer">🏦 Transf.</button>
+            </div>
+          </div>
+
+          <!-- Switch Promo Instagram -->
+          <label class="flex items-center gap-3 p-3 rounded-xl bg-obsidian/70 border border-ember/40 cursor-pointer">
+            <input id="promo-ig-checkbox" type="checkbox" onchange="actualizarVistaPreviaWhatsApp()" class="w-4 h-4 accent-amber-500 rounded" />
+            <span class="text-xs text-cream font-medium">
+              📸 Aplico promo Instagram (<strong>¡Papas agrandadas gratis!</strong>)
+            </span>
+          </label>
+
+          <!-- Comentarios generales -->
+          <div>
+            <label for="client-notes" class="block text-xs font-bold text-gray-300 uppercase mb-1">Comentarios generales (opcional)</label>
+            <textarea id="client-notes" rows="2" oninput="actualizarVistaPreviaWhatsApp()" placeholder="Ej: Traer cambio de $50.000, timbrar fuerte..."
+              class="w-full bg-obsidian border border-red-900/50 focus:border-ember rounded-xl px-3.5 py-2 text-sm text-white placeholder-gray-500 outline-none resize-none"></textarea>
+          </div>
+
+          <!-- Vista previa desplegable del mensaje WhatsApp -->
+          <details class="bg-obsidian/90 border border-green-900/50 rounded-2xl overflow-hidden">
+            <summary class="px-4 py-3 text-xs font-bold text-green-400 uppercase tracking-wider cursor-pointer select-none flex items-center justify-between">
+              <span>👁️ Ver vista previa del mensaje WhatsApp</span>
+              <span class="text-[10px] text-gray-400">(Toca para desplegar)</span>
+            </summary>
+            <pre id="whatsapp-preview-text" class="p-4 pt-1 text-[11px] text-gray-200 whitespace-pre-wrap font-sans leading-relaxed border-t border-green-900/30"></pre>
+          </details>
+        </div>
+      </div>
+
+      <!-- Footer Carrito con Totales y Botón WhatsApp -->
+      <div class="p-4 border-t border-red-900/40 bg-obsidian/95 space-y-3">
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-gray-400">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">$0</span>
+          </div>
+          <div class="flex justify-between text-gray-400" id="cart-delivery-row">
+            <span>Domicilio estimado</span>
+            <span id="cart-delivery-cost">$4.000</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-white pt-1 border-t border-red-900/40">
+            <span>TOTAL A PAGAR</span>
+            <span id="cart-grand-total" class="text-gold font-display text-2xl tracking-wide">$0</span>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="copiarPedido()"
+            class="px-4 py-3.5 rounded-2xl bg-charcoal hover:bg-red-950 border border-red-800/60 text-cream text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+            title="Copiar texto del pedido">
+            📋 Copiar
+          </button>
+          <button type="button" onclick="enviarPorWhatsApp()"
+            class="flex-1 py-3.5 px-5 rounded-2xl bg-whatsapp hover:bg-green-500 text-obsidian font-extrabold text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-all active:scale-[0.98] cursor-pointer">
+            <span>Enviar por WhatsApp</span>
+            <span>📲</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION (Reemplaza alert()) ==================== -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * 1. CONFIGURACIÓN EDITABLE DE SEDES (Fácil de modificar para GitHub Pages)
+     * ============================================================================
+     */
+    const SEDES_CONFIG = {
+      buga: {
+        id: 'buga',
+        nombre: 'Buga',
+        etiquetaHeader: '— BUGA —',
+        subtitulo: 'Cocina Oculta · Guadalajara de Buga',
+        whatsapp: '573171939980',           // Número real del menú (con código de país 57)
+        telefonoVisible: '317 193 9980',
+        horario: 'Mar - Dom: 4:00 PM - 10:30 PM',
+        domicilio: 4000,
+        esDemo: false
+      },
+      tulua: {
+        id: 'tulua',
+        nombre: 'Tuluá',
+        etiquetaHeader: '— TULUÁ —',
+        subtitulo: 'Cocina Oculta · Tuluá (Demo)',
+        whatsapp: '573180000000',           // Número de ejemplo para la sede demo
+        telefonoVisible: '318 000 0000 (Demo)',
+        horario: 'Mar - Dom: 4:00 PM - 10:30 PM',
+        domicilio: 4000,
+        esDemo: true
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 2. CONFIGURACIÓN DEL MENÚ (Exacto al menú de CRUNCHIS)
+     * ============================================================================
+     */
+    const MENU_CONFIG = {
+      precioSalsaEspecialCombo: 1900,
+      precioExtraSencilla: 2500,
+      precioExtraEspecial: 3500,
+      tamanos: [
+        {
+          id: 'small',
+          nombre: 'SMALL',
+          precio: 19900,
+          descripcion: '150 g de Crunchis + papas + 1 salsa',
+          salsasIncluidas: 1,
+          destacado: false
+        },
+        {
+          id: 'medium',
+          nombre: 'MEDIUM',
+          precio: 25900,
+          descripcion: '220 g de Crunchis + papas + 2 salsas',
+          salsasIncluidas: 2,
+          destacado: true,
+          badge: 'Más Pedido 👑'
+        },
+        {
+          id: 'large',
+          nombre: 'LARGE',
+          precio: 33900,
+          descripcion: '320 g de Crunchis + papas + 3 salsas',
+          salsasIncluidas: 3,
+          destacado: false
+        }
+      ],
+      salsasSencillas: [
+        { id: 'bbq', nombre: 'BBQ', desc: 'Ahumada clásica y brillante', cssClass: 'sauce-bbq' },
+        { id: 'bbq-maracuya', nombre: 'BBQ de Maracuyá', desc: 'Dulce tropical con toque ácido', cssClass: 'sauce-bbq-maracuya' },
+        { id: 'miel-mostaza', nombre: 'Miel Mostaza + Chimichurri', desc: 'Dulce, especiada y herbal', cssClass: 'sauce-miel-mostaza' },
+        { id: 'miel-picante', nombre: 'Miel Picante', desc: 'Dulzor suave con golpe picoso', cssClass: 'sauce-miel-picante' },
+        { id: 'sweet-bufalo', nombre: 'Sweet Búfalo', desc: 'Picante equilibrado y adictivo', cssClass: 'sauce-sweet-bufalo' }
+      ],
+      salsasEspeciales: [
+        { id: 'parmesano', nombre: 'Parmesano', desc: 'Cremosa con queso y especias', cssClass: 'sauce-parmesano' },
+        { id: 'hawaiana', nombre: 'Hawaiana', desc: 'Piña dulce caramelizada', cssClass: 'sauce-hawaiana' },
+        { id: 'tropical', nombre: 'Tropical', desc: 'Cítrica fresca con hierbas', cssClass: 'sauce-tropical' },
+        { id: 'pimienta', nombre: 'Cremosa de Pimienta', desc: 'Suave con pimienta negra', cssClass: 'sauce-pimienta' },
+        { id: 'maple-parmesano', nombre: 'Miel Maple + Parmesano', desc: 'Contraste dulce y salado', cssClass: 'sauce-maple-parmesano' },
+        { id: 'sweet-chili', nombre: 'Sweet Chili', desc: 'Agridulce con hojuelas de ají', cssClass: 'sauce-sweet-chili' }
+      ]
+    };
+
+    /**
+     * ============================================================================
+     * 3. ESTADO GLOBAL DE LA APLICACIÓN
+     * ============================================================================
+     */
+    let sedeActiva = 'buga';
+    let carrito = [];
+    let tipoEntrega = 'domicilio'; // 'domicilio' | 'recoger'
+    let metodoPago = 'Efectivo';
+    let consultaTemporadaActiva = false;
+
+    // Estado temporal del modal personalizador
+    let modalState = {
+      tamano: null,
+      salsasSeleccionadas: {}, // { salsaId: cantidad }
+      extraSencilla: 0,
+      extraEspecial: 0
+    };
+
+    /**
+     * ============================================================================
+     * 4. UTILIDADES (Formato COP y Notificaciones Toast)
+     * ============================================================================
+     */
+    function formatCOP(valor) {
+      return '$' + Number(valor).toLocaleString('es-CO');
+    }
+
+    function mostrarToast(mensaje, tipo = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colores = tipo === 'error'
+        ? 'bg-red-900 border-red-500 text-white'
+        : tipo === 'success'
+          ? 'bg-green-900 border-green-400 text-white'
+          : 'bg-charcoal border-ember text-cream';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-bold flex items-center gap-2 transition-all duration-300 transform translate-x-4 opacity-0 ${colores}`;
+      toast.textContent = mensaje;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-x-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-x-4', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    /**
+     * ============================================================================
+     * 5. GESTIÓN MULTI-SEDE
+     * ============================================================================
+     */
+    function cambiarSede(sedeId) {
+      if (!SEDES_CONFIG[sedeId]) return;
+      sedeActiva = sedeId;
+      const sede = SEDES_CONFIG[sedeId];
+
+      // Actualizar textos del header, hero y footer
+      document.getElementById('header-sede-subtitle').innerHTML = `<span>${sede.etiquetaHeader}</span>`;
+      document.getElementById('hero-sede-pill').textContent = sede.nombre.toUpperCase();
+      document.getElementById('bar-sede-ubicacion').textContent = `📍 ${sede.subtitulo}`;
+      document.getElementById('bar-sede-horario').textContent = `🕒 ${sede.horario}`;
+      document.getElementById('bar-sede-telefono').textContent = `📱 ${sede.telefonoVisible}`;
+      document.getElementById('footer-sede-name').textContent = `— ${sede.nombre.toUpperCase()}`;
+      document.getElementById('footer-sede-info').textContent = `${sede.subtitulo} · Pedidos al ${sede.telefonoVisible}`;
+      document.getElementById('cart-sede-switch').textContent = `${sede.nombre} (Cambiar)`;
+
+      // Estilos activos de los botones de sede
+      ['buga', 'tulua'].forEach(id => {
+        const btn = document.getElementById(`btn-sede-${id}`);
+        if (id === sedeId) {
+          btn.className = 'flex-1 sm:flex-initial px-4 py-1.5 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 bg-crimson text-white shadow-fire cursor-pointer';
+        } else {
+          btn.className = 'flex-1 sm:flex-initial px-4 py-1.5 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 text-gray-300 hover:text-white cursor-pointer';
+        }
+      });
+
+      actualizarTotalesCarrito();
+      actualizarVistaPreviaWhatsApp();
+      mostrarToast(`Sede cambiada a CRUNCHIS ${sede.nombre}`, 'info');
+    }
+
+    function alternarSedeRapido() {
+      cambiarSede(sedeActiva === 'buga' ? 'tulua' : 'buga');
+    }
+
+    /**
+     * ============================================================================
+     * 6. RENDERIZADO DE ILUSTRACIONES SVG Y CATÁLOGO
+     * ============================================================================
+     */
+    function crearBucketSVG(numSalsas) {
+      // Genera el bucket rojo de Crunchis con pollo crujiente, papas y 1, 2 o 3 tacitas de salsa
+      const scale = numSalsas === 1 ? 0.9 : numSalsas === 2 ? 0.98 : 1.06;
+      let cupsSVG = '';
+      if (numSalsas === 1) {
+        cupsSVG = `<ellipse cx="100" cy="130" rx="18" ry="8" fill="#1F0B0B" stroke="#F59E0B" stroke-width="2"/><ellipse cx="100" cy="128" rx="14" ry="5" fill="#DC2626"/>`;
+      } else if (numSalsas === 2) {
+        cupsSVG = `
+          <ellipse cx="76" cy="130" rx="16" ry="7" fill="#1F0B0B" stroke="#F59E0B" stroke-width="2"/><ellipse cx="76" cy="128" rx="12" ry="4.5" fill="#F59E0B"/>
+          <ellipse cx="124" cy="130" rx="16" ry="7" fill="#1F0B0B" stroke="#F59E0B" stroke-width="2"/><ellipse cx="124" cy="128" rx="12" ry="4.5" fill="#DC2626"/>`;
+      } else {
+        cupsSVG = `
+          <ellipse cx="62" cy="129" rx="15" ry="6.5" fill="#1F0B0B" stroke="#F59E0B" stroke-width="2"/><ellipse cx="62" cy="127" rx="11" ry="4" fill="#FEF08A"/>
+          <ellipse cx="100" cy="133" rx="15" ry="6.5" fill="#1F0B0B" stroke="#F59E0B" stroke-width="2"/><ellipse cx="100" cy="131" rx="11" ry="4" fill="#DC2626"/>
+          <ellipse cx="138" cy="129" rx="15" ry="6.5" fill="#1F0B0B" stroke="#F59E0B" stroke-width="2"/><ellipse cx="138" cy="127" rx="11" ry="4" fill="#F59E0B"/>`;
+      }
+
+      return `
+        <svg viewBox="0 0 200 145" class="w-44 h-32 mx-auto drop-shadow-[0_10px_18px_rgba(220,38,38,0.4)]" style="transform: scale(${scale});">
+          <!-- Papas a la francesa -->
+          <g fill="#FBBF24" stroke="#B45309" stroke-width="1">
+            <rect x="108" y="24" width="8" height="36" rx="2" transform="rotate(14 112 42)"/>
+            <rect x="120" y="20" width="8" height="40" rx="2" transform="rotate(22 124 40)"/>
+            <rect x="130" y="30" width="8" height="34" rx="2" transform="rotate(30 134 47)"/>
+            <rect x="98" y="26" width="8" height="34" rx="2" transform="rotate(6 102 43)"/>
+          </g>
+          <!-- Dados de pechuga crujientes con salsa -->
+          <g>
+            <circle cx="66" cy="54" r="14" fill="#B45309"/>
+            <circle cx="84" cy="46" r="16" fill="#C2410C"/>
+            <circle cx="104" cy="52" r="15" fill="#9A3412"/>
+            <circle cx="74" cy="62" r="14" fill="#EA580C"/>
+            <circle cx="94" cy="60" r="15" fill="#B91C1C"/>
+            <circle cx="118" cy="58" r="13" fill="#D97706"/>
+            <!-- Brillo de salsa -->
+            <path d="M76 42 Q84 36 92 44" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <path d="M98 48 Q106 44 112 52" stroke="#FCA5A5" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+          </g>
+          <!-- Bucket Rojo Crunchis -->
+          <path d="M46 66 L154 66 L140 120 Q100 128 60 120 Z" fill="url(#bucketGrad)" stroke="#7F1D1D" stroke-width="2"/>
+          <ellipse cx="100" cy="66" rx="54" ry="8" fill="#991B1B" stroke="#FCA5A5" stroke-width="1.2" opacity="0.85"/>
+          <text x="100" y="98" text-anchor="middle" fill="#FFFFFF" font-family="Anton, sans-serif" font-size="16" letter-spacing="1">CRUNCHIS</text>
+          <text x="100" y="109" text-anchor="middle" fill="#FDE68A" font-family="Montserrat, sans-serif" font-size="6.5" font-weight="700" letter-spacing="1.5">CROCANTE</text>
+          <!-- Tacitas de salsa -->
+          ${cupsSVG}
+          <defs>
+            <linearGradient id="bucketGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E51A1A"/>
+              <stop offset="55%" stop-color="#B91C1C"/>
+              <stop offset="100%" stop-color="#7F1D1D"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      `;
+    }
+
+    function renderTamanos() {
+      const grid = document.getElementById('sizes-grid');
+      grid.innerHTML = MENU_CONFIG.tamanos.map(t => `
+        <article class="crunchis-card rounded-3xl p-6 flex flex-col justify-between relative ${t.destacado ? 'border-ember/70 ring-1 ring-ember/40 md:-translate-y-2' : ''}">
+          ${t.badge ? `<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-ember to-gold text-obsidian text-[11px] font-extrabold uppercase tracking-wider shadow-gold whitespace-nowrap">${t.badge}</div>` : ''}
+          
+          <div class="text-center">
+            <div class="inline-block brush-badge px-6 py-1 mb-3">
+              <span class="font-display text-2xl tracking-widest text-white uppercase">${t.nombre}</span>
+            </div>
+            <div class="font-display text-4xl sm:text-5xl text-white tracking-wide">${formatCOP(t.precio)}</div>
+            <p class="text-xs sm:text-sm text-cream/90 font-medium mt-1.5 min-h-[2.5rem] flex items-center justify-center">${t.descripcion}</p>
+            <div class="my-4">
+              ${crearBucketSVG(t.salsasIncluidas)}
+            </div>
+          </div>
+
+          <button type="button" onclick="abrirPersonalizador('${t.id}')"
+            class="w-full py-3.5 px-5 rounded-2xl ${t.destacado ? 'bg-gradient-to-r from-ember to-gold text-obsidian hover:brightness-110' : 'bg-gradient-to-r from-crimson to-red-700 text-white hover:from-red-500 hover:to-crimson'} font-display text-lg tracking-wider uppercase shadow-fire transition-all active:scale-95 cursor-pointer">
+            Personalizar y Pedir
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function renderShowcaseSalsas() {
+      const renderItem = (s) => `
+        <div class="flex flex-col items-center text-center p-2.5 rounded-2xl bg-obsidian/50 border border-red-950/60">
+          <div class="w-14 h-14 sauce-cup ${s.cssClass} mb-2"></div>
+          <div class="text-xs font-extrabold text-white uppercase leading-tight">${s.nombre}</div>
+          <div class="text-[10px] text-gray-400 mt-0.5 leading-snug">${s.desc}</div>
+        </div>
+      `;
+      document.getElementById('showcase-sencillas').innerHTML = MENU_CONFIG.salsasSencillas.map(renderItem).join('');
+      document.getElementById('showcase-especiales').innerHTML = MENU_CONFIG.salsasEspeciales.map(renderItem).join('');
+    }
+
+    /**
+     * ============================================================================
+     * 7. MODAL PERSONALIZADOR DE COMBOS
+     * ============================================================================
+     */
+    function abrirPersonalizador(tamanoId) {
+      const tamano = MENU_CONFIG.tamanos.find(t => t.id === tamanoId);
+      if (!tamano) return;
+
+      modalState = {
+        tamano,
+        salsasSeleccionadas: {},
+        extraSencilla: 0,
+        extraEspecial: 0
+      };
+
+      document.getElementById('modal-size-title').textContent = `${tamano.nombre} — ${formatCOP(tamano.precio)}`;
+      document.getElementById('modal-size-desc').textContent = tamano.descripcion;
+      document.getElementById('modal-item-notes').value = '';
+      document.getElementById('extra-sencilla-qty').textContent = '0';
+      document.getElementById('extra-especial-qty').textContent = '0';
+
+      renderOpcionesSalsasModal();
+      actualizarEstadoModal();
+
+      const modal = document.getElementById('customizer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarPersonalizador() {
+      const modal = document.getElementById('customizer-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function getTotalSalsasSeleccionadas() {
+      return Object.values(modalState.salsasSeleccionadas).reduce((acc, n) => acc + n, 0);
+    }
+
+    function renderOpcionesSalsasModal() {
+      const buildCard = (s, esEspecial) => {
+        const qty = modalState.salsasSeleccionadas[s.id] || 0;
+        const activa = qty > 0;
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition-all ${activa ? 'bg-red-950/60 border-ember' : 'bg-obsidian/70 border-red-900/40'}">
+            <div class="flex items-center gap-2.5 min-w-0 cursor-pointer flex-1" onclick="cambiarCantidadSalsa('${s.id}', 1)">
+              <div class="w-9 h-9 shrink-0 sauce-cup ${s.cssClass}"></div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${s.nombre}</div>
+                <div class="text-[10px] ${esEspecial ? 'text-gold font-semibold' : 'text-gray-400'}">${esEspecial ? '+$1.900' : 'Incluida'}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="cambiarCantidadSalsa('${s.id}', -1)" ${qty === 0 ? 'disabled' : ''}
+                class="w-7 h-7 rounded-lg bg-charcoal border border-red-900/60 text-white font-bold disabled:opacity-30 hover:bg-crimson cursor-pointer">-</button>
+              <span class="text-xs font-extrabold w-4 text-center ${activa ? 'text-gold' : 'text-gray-400'}">${qty}</span>
+              <button type="button" onclick="cambiarCantidadSalsa('${s.id}', 1)"
+                class="w-7 h-7 rounded-lg bg-charcoal border border-red-900/60 text-white font-bold hover:bg-crimson cursor-pointer">+</button>
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById('modal-list-sencillas').innerHTML = MENU_CONFIG.salsasSencillas.map(s => buildCard(s, false)).join('');
+      document.getElementById('modal-list-especiales').innerHTML = MENU_CONFIG.salsasEspeciales.map(s => buildCard(s, true)).join('');
+    }
+
+    function cambiarCantidadSalsa(salsaId, delta) {
+      const actual = modalState.salsasSeleccionadas[salsaId] || 0;
+      const totalActual = getTotalSalsasSeleccionadas();
+      const maxSalsas = modalState.tamano.salsasIncluidas;
+
+      if (delta > 0 && totalActual >= maxSalsas) {
+        mostrarToast(`Ya elegiste tus ${maxSalsas} salsa(s) incluidas. Quita una si quieres cambiarla.`, 'info');
+        return;
+      }
+      const nuevo = Math.max(0, actual + delta);
+      if (nuevo === 0) {
+        delete modalState.salsasSeleccionadas[salsaId];
+      } else {
+        modalState.salsasSeleccionadas[salsaId] = nuevo;
+      }
+
+      renderOpcionesSalsasModal();
+      actualizarEstadoModal();
+    }
+
+    function ajustarExtra(tipo, delta) {
+      if (tipo === 'sencilla') {
+        modalState.extraSencilla = Math.max(0, modalState.extraSencilla + delta);
+        document.getElementById('extra-sencilla-qty').textContent = modalState.extraSencilla;
+      } else {
+        modalState.extraEspecial = Math.max(0, modalState.extraEspecial + delta);
+        document.getElementById('extra-especial-qty').textContent = modalState.extraEspecial;
+      }
+      actualizarEstadoModal();
+    }
+
+    function calcularPrecioComboActual() {
+      let total = modalState.tamano.precio;
+      // Sumar $1.900 por cada salsa especial elegida dentro del combo
+      MENU_CONFIG.salsasEspeciales.forEach(s => {
+        const qty = modalState.salsasSeleccionadas[s.id] || 0;
+        total += qty * MENU_CONFIG.precioSalsaEspecialCombo;
+      });
+      // Sumar extras opcionales
+      total += modalState.extraSencilla * MENU_CONFIG.precioExtraSencilla;
+      total += modalState.extraEspecial * MENU_CONFIG.precioExtraEspecial;
+      return total;
+    }
+
+    function actualizarEstadoModal() {
+      const totalSel = getTotalSalsasSeleccionadas();
+      const maxSalsas = modalState.tamano.salsasIncluidas;
+      const counter = document.getElementById('modal-sauce-counter');
+      const btnAdd = document.getElementById('btn-add-to-cart');
+
+      counter.textContent = `${totalSel} / ${maxSalsas} seleccionadas`;
+      if (totalSel === maxSalsas) {
+        counter.className = 'px-3 py-1 rounded-full bg-green-950 border border-green-500 text-green-300 font-bold text-xs';
+        btnAdd.disabled = false;
+      } else {
+        counter.className = 'px-3 py-1 rounded-full bg-ember/20 border border-ember text-gold font-bold text-xs';
+        btnAdd.disabled = true;
+      }
+
+      document.getElementById('modal-live-price').textContent = formatCOP(calcularPrecioComboActual());
+    }
+
+    function agregarComboAlCarrito() {
+      const todasSalsas = [...MENU_CONFIG.salsasSencillas, ...MENU_CONFIG.salsasEspeciales];
+      const listaSalsasTexto = Object.entries(modalState.salsasSeleccionadas).map(([id, qty]) => {
+        const s = todasSalsas.find(x => x.id === id);
+        const esEsp = MENU_CONFIG.salsasEspeciales.some(x => x.id === id);
+        return `${qty > 1 ? qty + 'x ' : ''}${s.nombre}${esEsp ? ' (Esp.)' : ''}`;
+      });
+
+      const item = {
+        uid: Date.now() + Math.random(),
+        tamanoNombre: modalState.tamano.nombre,
+        precioUnitario: calcularPrecioComboActual(),
+        cantidad: 1,
+        salsas: listaSalsasTexto,
+        extraSencilla: modalState.extraSencilla,
+        extraEspecial: modalState.extraEspecial,
+        notas: document.getElementById('modal-item-notes').value.trim()
+      };
+
+      carrito.push(item);
+      cerrarPersonalizador();
+      actualizarUIEditorialCarrito();
+      mostrarToast(`¡CRUNCHIS ${item.tamanoNombre} agregado al pedido! 🔥`, 'success');
+    }
+
+    /**
+     * ============================================================================
+     * 8. TEMPORADA Y PROMO INSTAGRAM
+     * ============================================================================
+     */
+    function agregarConsultaTemporada() {
+      consultaTemporadaActiva = true;
+      const notes = document.getElementById('client-notes');
+      const frase = 'Quiero info/incluir la Salsa de Temporada 🔥';
+      if (!notes.value.includes(frase)) {
+        notes.value = notes.value ? `${notes.value} | ${frase}` : frase;
+      }
+      actualizarVistaPreviaWhatsApp();
+      mostrarToast('¡Listo! Agregamos tu consulta de Salsa de Temporada al pedido 🔥', 'success');
+    }
+
+    function activarPromoInstagram() {
+      const cb = document.getElementById('promo-ig-checkbox');
+      cb.checked = true;
+      actualizarVistaPreviaWhatsApp();
+      mostrarToast('¡Promo Instagram activada! Recuerda mostrar tu historia/etiqueta 🍟', 'success');
+    }
+
+    /**
+     * ============================================================================
+     * 9. CARRITO DE COMPRAS & CHECKOUT WHATSAPP
+     * ============================================================================
+     */
+    function abrirCarrito() {
+      renderItemsCarrito();
+      actualizarTotalesCarrito();
+      actualizarVistaPreviaWhatsApp();
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarCarrito() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function actualizarUIEditorialCarrito() {
+      const totalItems = carrito.reduce((acc, i) => acc + i.cantidad, 0);
+      const subtotal = carrito.reduce((acc, i) => acc + (i.precioUnitario * i.cantidad), 0);
+
+      const bar = document.getElementById('floating-cart-bar');
+      if (totalItems > 0) {
+        bar.classList.remove('hidden');
+        document.getElementById('floating-cart-count').textContent = totalItems;
+        document.getElementById('floating-cart-total').textContent = formatCOP(subtotal);
+      } else {
+        bar.classList.add('hidden');
+      }
+      renderItemsCarrito();
+      actualizarTotalesCarrito();
+      actualizarVistaPreviaWhatsApp();
+    }
+
+    function renderItemsCarrito() {
+      const container = document.getElementById('cart-items-list');
+      if (carrito.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 bg-obsidian/50 rounded-2xl border border-red-900/30">
+            <div class="text-3xl mb-2">🍗</div>
+            <p class="text-sm font-bold text-white">Tu carrito está vacío</p>
+            <p class="text-xs text-gray-400 mt-1">Elige un tamaño en el menú para armar tu Crunchis.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = carrito.map((item, idx) => `
+        <div class="bg-obsidian/80 border border-red-900/40 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-display text-lg tracking-wide text-white uppercase">CRUNCHIS ${item.tamanoNombre}</div>
+              <div class="text-[11px] text-cream/90 leading-snug">Salsas: ${item.salsas.join(', ')}</div>
+              ${item.extraSencilla > 0 ? `<div class="text-[11px] text-ember">+ ${item.extraSencilla} Extra Salsa Sencilla</div>` : ''}
+              ${item.extraEspecial > 0 ? `<div class="text-[11px] text-ember">+ ${item.extraEspecial} Extra Salsa Especial</div>` : ''}
+              ${item.notas ? `<div class="text-[11px] text-gray-400 italic mt-0.5">Nota: "${item.notas}"</div>` : ''}
+            </div>
+            <button type="button" onclick="eliminarItemCarrito(${idx})" class="text-gray-500 hover:text-crimson text-xs font-bold px-1.5 cursor-pointer" title="Eliminar">✕</button>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-red-950/80">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="cambiarCantidadCarrito(${idx}, -1)" class="w-7 h-7 rounded-lg bg-charcoal border border-red-900/50 text-white font-bold hover:bg-crimson cursor-pointer">-</button>
+              <span class="text-xs font-extrabold w-5 text-center">${item.cantidad}</span>
+              <button type="button" onclick="cambiarCantidadCarrito(${idx}, 1)" class="w-7 h-7 rounded-lg bg-charcoal border border-red-900/50 text-white font-bold hover:bg-crimson cursor-pointer">+</button>
+            </div>
+            <div class="font-bold text-sm text-gold">${formatCOP(item.precioUnitario * item.cantidad)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function cambiarCantidadCarrito(index, delta) {
+      carrito[index].cantidad += delta;
+      if (carrito[index].cantidad <= 0) {
+        carrito.splice(index, 1);
+      }
+      actualizarUIEditorialCarrito();
+    }
+
+    function eliminarItemCarrito(index) {
+      carrito.splice(index, 1);
+      actualizarUIEditorialCarrito();
+    }
+
+    function setTipoEntrega(tipo) {
+      tipoEntrega = tipo;
+      const btnDom = document.getElementById('btn-delivery-domicilio');
+      const btnRec = document.getElementById('btn-delivery-recoger');
+      const domFields = document.getElementById('domicilio-fields');
+
+      if (tipo === 'domicilio') {
+        btnDom.className = 'py-2.5 px-3 rounded-xl text-xs font-bold border bg-crimson/20 border-crimson text-white cursor-pointer';
+        btnRec.className = 'py-2.5 px-3 rounded-xl text-xs font-bold border bg-obsidian border-red-900/40 text-gray-400 cursor-pointer';
+        domFields.classList.remove('hidden');
+      } else {
+        btnRec.className = 'py-2.5 px-3 rounded-xl text-xs font-bold border bg-crimson/20 border-crimson text-white cursor-pointer';
+        btnDom.className = 'py-2.5 px-3 rounded-xl text-xs font-bold border bg-obsidian border-red-900/40 text-gray-400 cursor-pointer';
+        domFields.classList.add('hidden');
+      }
+      actualizarTotalesCarrito();
+      actualizarVistaPreviaWhatsApp();
+    }
+
+    function setMetodoPago(metodo) {
+      metodoPago = metodo;
+      document.querySelectorAll('.pay-btn').forEach(btn => {
+        if (btn.dataset.pay === metodo) {
+          btn.className = 'pay-btn py-2 px-2 rounded-xl text-xs font-bold border bg-ember/20 border-ember text-cream cursor-pointer';
+        } else {
+          btn.className = 'pay-btn py-2 px-2 rounded-xl text-xs font-bold border bg-obsidian border-red-900/40 text-gray-400 cursor-pointer';
+        }
+      });
+      actualizarVistaPreviaWhatsApp();
+    }
+
+    function actualizarTotalesCarrito() {
+      const sede = SEDES_CONFIG[sedeActiva];
+      const subtotal = carrito.reduce((acc, i) => acc + (i.precioUnitario * i.cantidad), 0);
+      const costoDomicilio = (tipoEntrega === 'domicilio' && carrito.length > 0) ? sede.domicilio : 0;
+      const total = subtotal + costoDomicilio;
+
+      document.getElementById('cart-subtotal').textContent = formatCOP(subtotal);
+      document.getElementById('cart-delivery-cost').textContent = formatCOP(costoDomicilio);
+      document.getElementById('cart-delivery-row').style.display = tipoEntrega === 'domicilio' ? 'flex' : 'none';
+      document.getElementById('cart-grand-total').textContent = formatCOP(total);
+    }
+
+    function construirMensajeWhatsApp() {
+      const sede = SEDES_CONFIG[sedeActiva];
+      const nombre = document.getElementById('client-name').value.trim() || '(Sin nombre)';
+      const direccion = document.getElementById('client-address').value.trim();
+      const barrio = document.getElementById('client-neighborhood').value.trim();
+      const promoIG = document.getElementById('promo-ig-checkbox').checked;
+      const notas = document.getElementById('client-notes').value.trim();
+
+      const subtotal = carrito.reduce((acc, i) => acc + (i.precioUnitario * i.cantidad), 0);
+      const costoDomicilio = (tipoEntrega === 'domicilio' && carrito.length > 0) ? sede.domicilio : 0;
+      const total = subtotal + costoDomicilio;
+
+      let msg = `🔥 *NUEVO PEDIDO — CRUNCHIS ${sede.nombre.toUpperCase()}* 🔥\n`;
+      if (sede.esDemo) msg += `_(Pedido de prueba - Sede Ejemplo)_\n`;
+      msg += `────────────────────\n`;
+      msg += `👤 *Cliente:* ${nombre}\n`;
+      msg += `📦 *Entrega:* ${tipoEntrega === 'domicilio' ? 'Domicilio 🛵' : 'Recoger en Cocina Oculta 🏪'}\n`;
+      if (tipoEntrega === 'domicilio') {
+        msg += `📍 *Dirección:* ${direccion || '(Por confirmar)'}${barrio ? ' · Barrio ' + barrio : ''}\n`;
+      }
+      msg += `💳 *Pago:* ${metodoPago}\n`;
+      msg += `────────────────────\n`;
+      msg += `🍗 *DETALLE DEL PEDIDO:*\n`;
+
+      if (carrito.length === 0) {
+        msg += `_(Aún no hay productos en el carrito)_\n`;
+      } else {
+        carrito.forEach((item, i) => {
+          msg += `\n*${i + 1}. ${item.cantidad}x CRUNCHIS ${item.tamanoNombre}* — ${formatCOP(item.precioUnitario * item.cantidad)}\n`;
+          msg += `   • Salsas: ${item.salsas.join(', ')}\n`;
+          if (item.extraSencilla > 0) msg += `   • +${item.extraSencilla} Extra Salsa Sencilla\n`;
+          if (item.extraEspecial > 0) msg += `   • +${item.extraEspecial} Extra Salsa Especial\n`;
+          if (item.notas) msg += `   • Nota: ${item.notas}\n`;
+        });
+      }
+
+      if (promoIG) {
+        msg += `\n📸 *PROMO INSTAGRAM:* ¡Aplico para papas agrandadas GRATIS! 🍟\n`;
+      }
+      if (notas) {
+        msg += `\n📝 *Comentarios:* ${notas}\n`;
+      }
+
+      msg += `────────────────────\n`;
+      msg += `Subtotal: ${formatCOP(subtotal)}\n`;
+      if (tipoEntrega === 'domicilio') {
+        msg += `Domicilio est.: ${formatCOP(costoDomicilio)}\n`;
+      }
+      msg += `💰 *TOTAL ESTIMADO: ${formatCOP(total)}*\n\n`;
+      msg += `¡Gracias! Espero confirmación 🙌`;
+
+      return msg;
+    }
+
+    function actualizarVistaPreviaWhatsApp() {
+      document.getElementById('whatsapp-preview-text').textContent = construirMensajeWhatsApp();
+    }
+
+    function validarPedidoAntesDeEnviar() {
+      if (carrito.length === 0) {
+        mostrarToast('Agrega al menos un combo CRUNCHIS antes de enviar.', 'error');
+        return false;
+      }
+      const nombre = document.getElementById('client-name').value.trim();
+      if (!nombre) {
+        mostrarToast('Por favor escribe tu nombre para el pedido.', 'error');
+        document.getElementById('client-name').focus();
+        return false;
+      }
+      if (tipoEntrega === 'domicilio' && !document.getElementById('client-address').value.trim()) {
+        mostrarToast('Por favor ingresa tu dirección para el domicilio.', 'error');
+        document.getElementById('client-address').focus();
+        return false;
+      }
+      return true;
+    }
+
+    function enviarPorWhatsApp() {
+      if (!validarPedidoAntesDeEnviar()) return;
+      const sede = SEDES_CONFIG[sedeActiva];
+      const mensaje = construirMensajeWhatsApp();
+      const url = `https://wa.me/${sede.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copiarPedido() {
+      if (carrito.length === 0) {
+        mostrarToast('Tu carrito está vacío.', 'error');
+        return;
+      }
+      const texto = construirMensajeWhatsApp();
+      const textarea = document.createElement('textarea');
+      textarea.value = texto;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        mostrarToast('¡Pedido copiado al portapapeles! 📋', 'success');
+      } catch (err) {
+        mostrarToast('No se pudo copiar automáticamente.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * ============================================================================
+     * 10. INICIALIZACIÓN AL CARGAR LA PÁGINA
+     * ============================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTamanos();
+      renderShowcaseSalsas();
+      cambiarSede('buga');
+      setTipoEntrega('domicilio');
+      setMetodoPago('Efectivo');
+    });
+  </script>
+</body>
+</html>
